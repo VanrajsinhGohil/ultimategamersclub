@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Gaming Slot | The Ultimate Gamers Club Vadodara | Online Slot Booking</title>
+  <meta name="description"
+    content="Book your gaming slot online at The Ultimate Gamers Club, Vadodara. Real-time availability for PS5, PC Gaming & VR sessions. 30 min, 1 hr & night gaming passes. Instant confirmation.">
+  <meta name="keywords"
+    content="book gaming slot vadodara, online gaming booking vadodara, ps5 slot booking, vr gaming booking vadodara, gaming cafe booking online, ultimate gamers club booking, night gaming pass vadodara">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ultimategamersclub.in/booking.html">
+  <meta property="og:title" content="Book Gaming Slot Online | Ultimate Gamers Club Vadodara">
+  <meta property="og:description"
+    content="Real-time slot booking for PS5, PC & VR gaming. Choose your date, time & duration. Instant confirmation.">
+  <meta property="og:url" content="https://ultimategamersclub.in/booking.html">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ReservationPackage",
+  "name": "Gaming Slot Booking",
+  "provider": {
+    "@type": "EntertainmentBusiness",
+    "name": "The Ultimate Gamers Club",
+    "telephone": "+918866269123"
+  },
+  "description": "Book PS5, PC, and VR gaming slots online with real-time availability at The Ultimate Gamers Club, Vadodara."
+}
+</script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .booking-hero {
+      padding: 60px 40px 20px;
+      text-align: center;
+    }
+
+    .booking-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 40px 80px;
+    }
+
+    .booking-steps {
+      display: flex;
+      margin-bottom: 40px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 212, 255, 0.1);
+    }
+
+    .booking-step {
+      flex: 1;
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      position: relative;
+      background: rgba(0, 212, 255, 0.02);
+      border-right: 1px solid rgba(0, 212, 255, 0.1);
+      transition: all 0.3s;
+    }
+
+    .booking-step:last-child {
+      border-right: none;
+    }
+
+    .booking-step.active {
+      color: var(--neon-cyan);
+      background: rgba(0, 212, 255, 0.08);
+    }
+
+    .booking-step.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--neon-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .booking-step.done {
+      color: var(--neon-green);
+    }
+
+    .step-num {
+      display: block;
+      font-family: 'Orbitron', monospace;
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .booking-form {
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 212, 255, 0.12);
+      padding: 40px;
+      backdrop-filter: blur(20px);
+    }
+
+    .form-section {
+      display: none;
+    }
+
+    .form-section.active {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* SLOT PICKER */
+    .slot-picker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .slot-legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    .legend-dot.available {
+      background: rgba(57, 255, 20, 0.3);
+      border: 1px solid var(--neon-green);
+    }
+
+    .legend-dot.booked {
+      background: rgba(255, 0, 0, 0.2);
+      border: 1px solid #ff4444;
+    }
+
+    .legend-dot.selected {
+      background: var(--neon-cyan);
+      border: 1px solid var(--neon-cyan);
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .slot-btn {
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-family: 'Share Tech Mono', monospace;
+      background: rgba(57, 255, 20, 0.05);
+      border: 1px solid rgba(57, 255, 20, 0.25);
+      color: var(--neon-green);
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .slot-btn:hover:not(.booked):not(.blocked) {
+      background: rgba(57, 255, 20, 0.12);
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+    }
+
+    .slot-btn.selected {
+      background: rgba(0, 212, 255, 0.15);
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+    }
+
+    .slot-btn.booked,
+    .slot-btn.blocked {
+      background: rgba(255, 0, 0, 0.05);
+      border-color: rgba(255, 68, 68, 0.3);
+      color: rgba(255, 100, 100, 0.5);
+      position: relative;
+    }
+
+    .slot-btn.blocked {
+      background: rgba(255, 165, 0, 0.05);
+      border-color: rgba(255, 165, 0, 0.3);
+      color: rgba(255, 165, 0, 0.5);
+    }
+
+    .slot-btn.booked::after {
+      content: '✗';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18px;
+      color: rgba(255, 68, 68, 0.3);
+    }
+
+    .duration-selector {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .duration-btn {
+      padding: 10px 20px;
+      background: rgba(0, 212, 255, 0.05);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      color: var(--text-secondary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+
+    .duration-btn:hover,
+    .duration-btn.active {
+      background: rgba(0, 212, 255, 0.12);
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+    }
+
+    .booking-summary {
+      background: rgba(0, 212, 255, 0.04);
+      border: 1px solid rgba(0, 212, 255, 0.12);
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.07);
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-row strong {
+      color: var(--neon-cyan);
+      font-family: 'Orbitron', monospace;
+      font-size: 13px;
+    }
+
+    .summary-total {
+      font-family: 'Orbitron', monospace;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      text-shadow: var(--glow-cyan);
+    }
+
+    .form-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 32px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* SUCCESS */
+    .booking-success {
+      display: none;
+      text-align: center;
+      padding: 80px 40px;
+    }
+
+    .success-icon {
+      font-size: 80px;
+      margin-bottom: 24px;
+      animation: successPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+
+    @keyframes successPop {
+      from {
+        transform: scale(0);
+      }
+
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .success-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--neon-green);
+      text-shadow: 0 0 30px rgba(57, 255, 20, 0.5);
+      margin-bottom: 16px;
+    }
+
+    .success-id {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 24px;
+      color: var(--neon-cyan);
+      margin-bottom: 32px;
+      letter-spacing: 4px;
+    }
+
+    .loading-slots {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-dim);
+      font-size: 13px;
+      letter-spacing: 2px;
+      padding: 20px 0;
+    }
+
+    @media(max-width:768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-container,
+      .booking-form {
+        padding: 20px;
+      }
+
+      .booking-hero {
+        padding: 40px 20px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scanlines"></div>
+  <div id="particles"></div>
+
+  <nav id="navbar">
+    <a class="nav-logo" href="index.html">⚡ <span>ULTIMATE</span> GAMERS CLUB</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html" class="active">Book Slot</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+    <a class="nav-cta" href="booking.html">⚡ BOOK NOW</a>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    <div class="booking-hero">
+      <div class="section-tag">Live Availability</div>
+      <h1 class="section-title">BOOK YOUR <span>SLOT</span></h1>
+      <p style="color:var(--text-secondary);margin-top:12px;font-size:16px;">Secure your gaming session — real-time
+        availability from Supabase</p>
+    </div>
+
+    <div class="booking-container">
+      <div class="booking-steps" id="stepsBar">
+        <div class="booking-step active" id="step1"><span class="step-num">01</span>Choose Slot</div>
+        <div class="booking-step" id="step2"><span class="step-num">02</span>Your Details</div>
+        <div class="booking-step" id="step3"><span class="step-num">03</span>Confirm</div>
+      </div>
+
+      <div class="booking-form" id="bookingForm">
+        <!-- STEP 1 -->
+        <div class="form-section active" id="fs1">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="gameType">Gaming Type</label>
+              <select class="form-select" id="gameType">
+                <option value="">— Select Gaming Type —</option>
+                <option value="PlayStation">🎮 PlayStation (PS5)</option>
+                <option value="PC Gaming">🖥️ PC Gaming</option>
+                <option value="VR Gaming">🥽 VR Gaming</option>
+                <option value="Console">🕹️ Console Gaming</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bookingDate">Select Date</label>
+              <input type="date" class="form-input" id="bookingDate">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Duration</label>
+            <div class="duration-selector">
+              <button class="duration-btn" data-key="min30" data-label="30 Minutes" data-hours="0.5"
+                onclick="selectDuration(this)">30 Min</button>
+              <button class="duration-btn active" data-key="hr1" data-label="1 Hour" data-hours="1"
+                onclick="selectDuration(this)">1 Hour</button>
+              <button class="duration-btn" data-key="hr2" data-label="2 Hours" data-hours="2"
+                onclick="selectDuration(this)">2 Hours</button>
+              <button class="duration-btn" data-key="hr3" data-label="3 Hours" data-hours="3"
+                onclick="selectDuration(this)">3 Hours</button>
+              <button class="duration-btn" data-key="night" data-label="Night Pass (8 hrs)" data-hours="8"
+                onclick="selectDuration(this)">🌙 Night Pass</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="slot-picker-header">
+              <label class="form-label" style="margin-bottom:0">Select Start Time</label>
+              <div class="slot-legend">
+                <div class="legend-item">
+                  <div class="legend-dot available"></div>Available
+                </div>
+                <div class="legend-item">
+                  <div class="legend-dot selected"></div>Selected
+                </div>
+                <div class="legend-item">
+                  <div class="legend-dot booked"></div>Booked
+                </div>
+              </div>
+            </div>
+            <div id="slotLoading" class="loading-slots">
+              <div class="spinner" style="width:20px;height:20px;margin:0;"></div>Loading availability...
+            </div>
+            <div class="slot-grid" id="slotGrid"></div>
+            <p style="font-size:12px;color:var(--text-dim);letter-spacing:1px;">* Real-time availability fetched from
+              Supabase</p>
+          </div>
+
+          <div class="form-nav">
+            <div></div>
+            <button class="btn-primary" onclick="goStep(2)">NEXT ▶</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-section" id="fs2">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="userName">Full Name</label>
+              <input type="text" class="form-input" id="userName" placeholder="Enter your name" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="userPhone">Phone Number</label>
+              <input type="tel" class="form-input" id="userPhone" placeholder="+91 XXXXX XXXXX" autocomplete="tel">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="userNotes">Special Requests (Optional)</label>
+            <textarea class="form-textarea" id="userNotes" rows="3"
+              placeholder="Any special requirements, specific games, seating preferences..."></textarea>
+          </div>
+          <div class="booking-summary">
+            <h4
+              style="font-family:'Orbitron',monospace;font-size:13px;color:var(--neon-blue);letter-spacing:2px;margin-bottom:16px;">
+              BOOKING SUMMARY</h4>
+            <div class="summary-row"><span>Gaming Type</span><strong id="sum-type">—</strong></div>
+            <div class="summary-row"><span>Date</span><strong id="sum-date">—</strong></div>
+            <div class="summary-row"><span>Time Slot</span><strong id="sum-slot">—</strong></div>
+            <div class="summary-row"><span>Duration</span><strong id="sum-duration">—</strong></div>
+            <div class="summary-row" style="padding-top:16px;margin-top:8px;border-top:1px solid rgba(0,212,255,0.15);">
+              <span style="font-size:18px;color:var(--text-primary);font-weight:700;">TOTAL</span>
+              <span class="summary-total" id="sum-total">₹0</span>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-secondary" onclick="goStep(1)">◀ BACK</button>
+            <button class="btn-primary" onclick="goStep(3)">REVIEW ▶</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="form-section" id="fs3">
+          <h3 style="font-family:'Orbitron',monospace;font-size:18px;color:var(--neon-cyan);margin-bottom:24px;">CONFIRM
+            YOUR BOOKING</h3>
+          <div class="booking-summary">
+            <div class="summary-row"><span>Name</span><strong id="conf-name">—</strong></div>
+            <div class="summary-row"><span>Phone</span><strong id="conf-phone">—</strong></div>
+            <div class="summary-row"><span>Gaming Type</span><strong id="conf-type">—</strong></div>
+            <div class="summary-row"><span>Date</span><strong id="conf-date">—</strong></div>
+            <div class="summary-row"><span>Time Slot</span><strong id="conf-slot">—</strong></div>
+            <div class="summary-row"><span>Duration</span><strong id="conf-duration">—</strong></div>
+            <div class="summary-row" style="padding-top:16px;margin-top:8px;border-top:1px solid rgba(0,212,255,0.15);">
+              <span style="font-size:18px;font-weight:700;">AMOUNT DUE</span>
+              <span class="summary-total" id="conf-total">₹0</span>
+            </div>
+          </div>
+          <p style="font-size:13px;color:var(--text-dim);margin-top:16px;letter-spacing:1px;">⚠ Payment at venue. Slot
+            held 30 minutes after booked time.</p>
+          <div class="form-nav">
+            <button class="btn-secondary" onclick="goStep(2)">◀ BACK</button>
+            <button class="btn-primary" onclick="confirmBooking()" id="confirmBtn">✅ CONFIRM BOOKING</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="booking-success" id="bookingSuccess">
+        <div class="success-icon">🎮</div>
+        <div class="success-title">SLOT CONFIRMED!</div>
+        <p style="color:var(--text-secondary);font-size:18px;margin-bottom:20px;">Your gaming session is saved in our
+          system.</p>
+        <div class="success-id" id="successId">BKG-XXXXXX</div>
+        <p style="color:var(--text-dim);font-size:14px;letter-spacing:1px;margin-bottom:32px;">Save this ID. Present at
+          the counter to check in.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="bookAnother()">⚡ Book Another</button>
+          <button class="btn-secondary" onclick="shareWA()">📱 Share on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-bottom" style="max-width:1200px;margin:0 auto;padding:24px 40px;">
+      <p>© 2026 The Ultimate Gamers Club | Manjalpur, Vadodara</p>
+      <p style="color:var(--neon-cyan);">⚡ Level Up Your Gaming Experience</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-btn" href="https://wa.me/918866269123?text=Hi!%20I%20want%20to%20book%20a%20gaming%20slot."
+    target="_blank" aria-label="WhatsApp">💬</a>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script>
+    // ── STATE ──
+    let currentStep = 1;
+    let selectedSlot = null;
+    let selectedDuration = { key: 'hr1', label: '1 Hour', hours: 1 };
+    let pricing = {};
+    let lastConfirmedId = '';
+
+    const SLOTS = [
+      '10:00', '10:30', '11:00', '11:30', '12:00', '12:30',
+      '13:00', '13:30', '14:00', '14:30', '15:00', '15:30',
+      '16:00', '16:30', '17:00', '17:30', '18:00', '18:30',
+      '19:00', '19:30', '20:00', '20:30', '21:00', '21:30'
+    ];
+
+    window.addEventListener('load', async () => {
+      createParticles(); initNavScroll(); initScrollReveal();
+
+      // Set date defaults
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('bookingDate').min = today;
+      document.getElementById('bookingDate').value = today;
+      document.getElementById('bookingDate').addEventListener('change', loadSlots);
+
+      // Load pricing from Supabase
+      pricing = await getPricing();
+
+      // Load initial slots
+      await loadSlots();
+    });
+
+    async function loadSlots() {
+      const date = document.getElementById('bookingDate').value;
+      if (!date) return;
+
+      document.getElementById('slotLoading').style.display = 'flex';
+      document.getElementById('slotGrid').innerHTML = '';
+
+      try {
+        const [booked, blocked] = await Promise.all([
+          getBookedSlots(date),
+          getBlockedSlots(date)
+        ]);
+
+        document.getElementById('slotLoading').style.display = 'none';
+        const grid = document.getElementById('slotGrid');
+
+        SLOTS.forEach(h => {
+          const btn = document.createElement('div');
+          const isBooked = booked.includes(h);
+          const isBlocked = blocked.includes(h);
+          btn.className = 'slot-btn' + (isBooked ? ' booked' : isBlocked ? ' blocked' : '');
+          btn.textContent = h;
+          btn.dataset.time = h;
+          if (!isBooked && !isBlocked) {
+            btn.addEventListener('click', () => selectSlot(btn, h));
+          }
+          grid.appendChild(btn);
+        });
+      } catch (e) {
+        document.getElementById('slotLoading').style.display = 'none';
+        showToast('Could not load slots. Check Supabase config.', 'error');
+      }
+    }
+
+    function selectSlot(btn, time) {
+      document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedSlot = time;
+      updateSummary();
+    }
+
+    function selectDuration(btn) {
+      document.querySelectorAll('.duration-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedDuration = { key: btn.dataset.key, label: btn.dataset.label, hours: +btn.dataset.hours };
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const type = document.getElementById('gameType').value || '—';
+      const date = document.getElementById('bookingDate').value || '—';
+      const price = pricing[selectedDuration.key] || 0;
+      ['sum', 'conf'].forEach(p => {
+        const g = id => document.getElementById(p + '-' + id);
+        if (g('type')) g('type').textContent = type;
+        if (g('date')) g('date').textContent = date;
+        if (g('slot')) g('slot').textContent = selectedSlot || '—';
+        if (g('duration')) g('duration').textContent = selectedDuration.label;
+        if (g('total')) g('total').textContent = '₹' + price;
+      });
+    }
+
+    function goStep(n) {
+      if (n === 2) {
+        if (!document.getElementById('gameType').value) return showToast('Select a gaming type', 'error');
+        if (!selectedSlot) return showToast('Select a time slot', 'error');
+        updateSummary();
+      }
+      if (n === 3) {
+        const name = document.getElementById('userName').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        if (!name) return showToast('Enter your name', 'error');
+        if (!phone || phone.length < 10) return showToast('Enter a valid phone number', 'error');
+        document.getElementById('conf-name').textContent = name;
+        document.getElementById('conf-phone').textContent = phone;
+        updateSummary();
+      }
+      currentStep = n;
+      document.querySelectorAll('.form-section').forEach((s, i) => s.classList.toggle('active', i + 1 === n));
+      document.querySelectorAll('.booking-step').forEach((s, i) => {
+        s.classList.toggle('active', i + 1 === n);
+        s.classList.toggle('done', i + 1 < n);
+      });
+    }
+
+    async function confirmBooking() {
+      const btn = document.getElementById('confirmBtn');
+      btn.textContent = '⏳ Saving...'; btn.disabled = true;
+
+      const bookingId = genBookingId();
+      const booking = {
+        booking_id: bookingId,
+        name: document.getElementById('userName').value.trim(),
+        phone: document.getElementById('userPhone').value.trim(),
+        game_type: document.getElementById('gameType').value,
+        date: document.getElementById('bookingDate').value,
+        slot: selectedSlot,
+        duration: selectedDuration.label,
+        duration_key: selectedDuration.key,
+        amount: pricing[selectedDuration.key] || 0,
+        notes: document.getElementById('userNotes').value.trim(),
+        status: 'active',
+        created_at: new Date().toISOString()
+      };
+
+      try {
+        // Save booking to Supabase
+        await createBooking(booking);
+
+        // Save notification to Supabase
+        await createNotification({
+          booking_id: bookingId,
+          title: 'New Booking: ' + booking.name,
+          body: `📅 ${booking.date} ⏰ ${booking.slot} | 🎮 ${booking.game_type} | ⏱ ${booking.duration} | 💰 ₹${booking.amount}`,
+          phone: booking.phone,
+          is_read: false,
+          created_at: new Date().toISOString()
+        });
+
+        lastConfirmedId = bookingId;
+        document.getElementById('successId').textContent = bookingId;
+        document.getElementById('bookingForm').style.display = 'none';
+        document.getElementById('bookingSuccess').style.display = 'block';
+        document.getElementById('stepsBar').style.display = 'none';
+        showToast('Booking confirmed!', 'success');
+      } catch (e) {
+        showToast('Booking failed: ' + e.message, 'error');
+      }
+
+      btn.textContent = '✅ CONFIRM BOOKING'; btn.disabled = false;
+    }
+
+    function bookAnother() {
+      currentStep = 1; selectedSlot = null;
+      document.getElementById('bookingForm').style.display = 'block';
+      document.getElementById('bookingSuccess').style.display = 'none';
+      document.getElementById('stepsBar').style.display = 'flex';
+      document.querySelectorAll('.form-section').forEach((s, i) => s.classList.toggle('active', i === 0));
+      document.querySelectorAll('.booking-step').forEach((s, i) => { s.classList.toggle('active', i === 0); s.classList.remove('done'); });
+      document.getElementById('gameType').value = '';
+      document.getElementById('userName').value = '';
+      document.getElementById('userPhone').value = '';
+      document.getElementById('userNotes').value = '';
+      loadSlots();
+    }
+
+    function shareWA() {
+      const msg = `Hi! I booked a gaming slot at The Ultimate Gamers Club 🎮\nBooking ID: ${lastConfirmedId}\nSee you there! ⚡`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+    }
+  </script>
+</body>
+
+</html>

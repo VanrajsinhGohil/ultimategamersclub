@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaming Pricing Plans | The Ultimate Gamers Club Vadodara | PS5, PC, VR Rates</title>
+  <meta name="description"
+    content="Transparent gaming pricing at The Ultimate Gamers Club, Vadodara. ₹40/30min, ₹80/hour, ₹499 Night Pass. No hidden fees. PS5, PC, VR gaming rates.">
+  <meta name="keywords"
+    content="gaming cafe price vadodara, ps5 gaming price vadodara, vr gaming cost vadodara, gaming slot price, night gaming pass price vadodara, gaming cafe rates india">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ultimategamersclub.in/pricing.html">
+  <meta property="og:title" content="Gaming Pricing | Ultimate Gamers Club Vadodara">
+  <meta property="og:description"
+    content="₹40/30min | ₹80/hr | ₹499 Night Pass. Transparent gaming prices at Vadodara's #1 gaming cafe.">
+  <meta property="og:url" content="https://ultimategamersclub.in/pricing.html">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      position: relative;
+      padding: 40px 32px;
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 212, 255, 0.1);
+      text-align: center;
+      overflow: hidden;
+      transition: all 0.4s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(0, 212, 255, 0.4);
+      box-shadow: var(--glow-blue);
+    }
+
+    .pricing-card.featured {
+      border-color: rgba(123, 47, 255, 0.5);
+      background: linear-gradient(135deg, rgba(123, 47, 255, 0.08), rgba(0, 212, 255, 0.05));
+    }
+
+    .pricing-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: 20px;
+      right: -30px;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+      color: #fff;
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      padding: 6px 40px;
+      transform: rotate(45deg);
+    }
+
+    .pricing-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .pricing-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .pricing-amount {
+      font-family: 'Orbitron', monospace;
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      line-height: 1;
+      text-shadow: var(--glow-cyan);
+      margin-bottom: 6px;
+    }
+
+    .pricing-period {
+      font-size: 14px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      margin-bottom: 32px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+
+    .pricing-features li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.06);
+      font-size: 15px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-features li::before {
+      content: '◈';
+      color: var(--neon-cyan);
+      font-size: 12px;
+    }
+
+    @media(max-width:768px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scanlines"></div>
+  <div id="particles"></div>
+  <nav id="navbar">
+    <a class="nav-logo" href="index.html">⚡ <span>ULTIMATE</span> GAMERS CLUB</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Book Slot</a></li>
+      <li><a href="pricing.html" class="active">Pricing</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+    <a class="nav-cta" href="booking.html">⚡ BOOK NOW</a>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+  </nav>
+  <main class="page-wrapper">
+    <div class="section-header" style="padding:60px 40px 0;">
+      <div class="section-tag">Transparent Pricing</div>
+      <h1 class="section-title">GAMING <span>PLANS</span></h1>
+      <p style="color:var(--text-secondary);margin-top:12px;font-size:16px;">No hidden fees. Pay for what you play.</p>
+    </div>
+    <section class="section reveal" aria-label="Pricing Plans">
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <div class="pricing-icon">⏱️</div>
+          <div class="pricing-name">Quick Session</div>
+          <div class="pricing-amount" id="price-30">₹40</div>
+          <div class="pricing-period">Per 30 Minutes</div>
+          <ul class="pricing-features">
+            <li>Single console access</li>
+            <li>HD gaming display</li>
+            <li>Controller included</li>
+            <li>Free WiFi</li>
+          </ul>
+          <a class="btn-primary" href="booking.html" style="width:100%;justify-content:center;">Book Now</a>
+        </div>
+        <div class="pricing-card featured reveal">
+          <div class="pricing-icon">🎮</div>
+          <div class="pricing-name">Standard Hour</div>
+          <div class="pricing-amount" id="price-hr">₹80</div>
+          <div class="pricing-period">Per Hour</div>
+          <ul class="pricing-features">
+            <li>Any console of choice</li>
+            <li>4K display available</li>
+            <li>Premium controllers</li>
+            <li>Free WiFi & drinks</li>
+            <li>Game library access</li>
+          </ul>
+          <a class="btn-primary" href="booking.html" style="width:100%;justify-content:center;">Book Now</a>
+        </div>
+        <div class="pricing-card reveal">
+          <div class="pricing-icon">🌙</div>
+          <div class="pricing-name">Night Out Pass</div>
+          <div class="pricing-amount" id="price-night">₹499</div>
+          <div class="pricing-period">10 PM – 6 AM (8 Hours)</div>
+          <ul class="pricing-features">
+            <li>Unlimited gaming access</li>
+            <li>All zones unlocked</li>
+            <li>Snacks & beverages</li>
+            <li>Private lounge access</li>
+            <li>Priority seating</li>
+            <li>8 glorious hours</li>
+          </ul>
+          <a class="btn-primary" href="booking.html" style="width:100%;justify-content:center;">Book Night Pass</a>
+        </div>
+      </div>
+      <!-- ADDONS -->
+      <div
+        style="text-align:center;margin-top:60px;padding:40px;border:1px solid rgba(0,212,255,0.1);background:rgba(0,212,255,0.03);max-width:1100px;margin:60px auto 0;"
+        class="reveal">
+        <div class="section-tag">Extras</div>
+        <h2 class="section-title" style="font-size:28px;margin-bottom:32px;">ADD-ON <span>EXTRAS</span></h2>
+        <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;">
+          <div style="padding:20px 32px;border:1px solid rgba(0,212,255,0.15);min-width:160px;">
+            <div style="font-size:28px;margin-bottom:8px;">🎧</div>
+            <div style="font-family:'Orbitron',monospace;font-size:18px;color:var(--neon-cyan);">₹20</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Gaming Headset</div>
+          </div>
+          <div style="padding:20px 32px;border:1px solid rgba(0,212,255,0.15);min-width:160px;">
+            <div style="font-size:28px;margin-bottom:8px;">🎯</div>
+            <div style="font-family:'Orbitron',monospace;font-size:18px;color:var(--neon-cyan);">₹30</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Racing Wheel</div>
+          </div>
+          <div style="padding:20px 32px;border:1px solid rgba(0,212,255,0.15);min-width:160px;">
+            <div style="font-size:28px;margin-bottom:8px;">🍕</div>
+            <div style="font-family:'Orbitron',monospace;font-size:18px;color:var(--neon-cyan);">₹99</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Snack Combo</div>
+          </div>
+          <div style="padding:20px 32px;border:1px solid rgba(0,212,255,0.15);min-width:160px;">
+            <div style="font-size:28px;margin-bottom:8px;">🥤</div>
+            <div style="font-family:'Orbitron',monospace;font-size:18px;color:var(--neon-cyan);">₹49</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Energy Drinks</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-bottom" style="max-width:1200px;margin:0 auto;padding:24px 40px;">
+      <p>© 2026 The Ultimate Gamers Club | Manjalpur, Vadodara</p>
+      <p style="color:var(--neon-cyan);">⚡ Level Up Your Gaming Experience</p>
+    </div>
+  </footer>
+  <a class="whatsapp-btn" href="https://wa.me/918866269123?text=Hi!%20I%20want%20to%20book%20a%20gaming%20slot."
+    target="_blank" aria-label="WhatsApp">💬</a>
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script>
+    window.addEventListener('load', async () => {
+      createParticles(); initNavScroll(); initScrollReveal();
+      const p = await getPricing();
+      if (p.min30) document.getElementById('price-30').textContent = '₹' + p.min30;
+      if (p.hr1) document.getElementById('price-hr').textContent = '₹' + p.hr1;
+      if (p.night) document.getElementById('price-night').textContent = '₹' + p.night;
+    });
+  </script>
+</body>
+
+</html>

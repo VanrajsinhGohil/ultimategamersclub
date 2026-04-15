@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | The Ultimate Gamers Club</title>
+  <meta name="description"
+    content="Admin panel for The Ultimate Gamers Club. Manage bookings, pricing, and notifications.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://ultimategamersclub.in/admin.html">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body #admin-login {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px;
+      background: var(--bg-deep);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 212, 255, 0.15);
+      padding: 48px 40px;
+      backdrop-filter: blur(20px);
+      text-align: center;
+    }
+
+    .login-logo {
+      font-family: 'Orbitron', monospace;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .login-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      margin-bottom: 36px;
+    }
+
+    .login-error {
+      display: none;
+      background: rgba(255, 68, 68, 0.1);
+      border: 1px solid rgba(255, 68, 68, 0.3);
+      color: #ff6464;
+      padding: 12px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    #admin-panel {
+      display: none;
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background: rgba(0, 0, 0, 0.6);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+    }
+
+    .admin-header h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: 16px;
+      color: var(--neon-cyan);
+    }
+
+    .admin-logout {
+      padding: 8px 20px;
+      background: transparent;
+      border: 1px solid rgba(255, 68, 68, 0.4);
+      color: #ff6464;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+    }
+
+    .admin-logout:hover {
+      background: rgba(255, 68, 68, 0.1);
+    }
+
+    .admin-nav {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+      padding: 0 32px;
+      overflow-x: auto;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .admin-tab {
+      padding: 16px 20px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .admin-tab.active {
+      color: var(--neon-cyan);
+      border-color: var(--neon-cyan);
+    }
+
+    .admin-tab:hover:not(.active) {
+      color: var(--text-primary);
+    }
+
+    .notif-badge-count {
+      background: var(--neon-cyan);
+      color: #000;
+      border-radius: 10px;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 900;
+      margin-left: 6px;
+    }
+
+    .admin-body {
+      padding: 32px;
+      min-height: 80vh;
+    }
+
+    .ap-section {
+      display: none;
+    }
+
+    .ap-section.active {
+      display: block;
+    }
+
+    .dash-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .dash-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 212, 255, 0.1);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dash-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+    }
+
+    .dash-card:nth-child(1)::after {
+      background: var(--neon-cyan);
+    }
+
+    .dash-card:nth-child(2)::after {
+      background: var(--neon-green);
+    }
+
+    .dash-card:nth-child(3)::after {
+      background: var(--neon-purple);
+    }
+
+    .dash-card:nth-child(4)::after {
+      background: var(--neon-pink);
+    }
+
+    .dash-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .dash-val {
+      font-family: 'Orbitron', monospace;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .dash-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 28px;
+      opacity: 0.12;
+    }
+
+    .section-title-sm {
+      font-family: 'Orbitron', monospace;
+      font-size: 13px;
+      color: var(--neon-blue);
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .notif-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 212, 255, 0.07);
+      border-left: 3px solid var(--neon-blue);
+      padding: 18px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: border-left-color 0.3s;
+    }
+
+    .notif-card.unread {
+      border-left-color: var(--neon-cyan);
+    }
+
+    .notif-body h4 {
+      font-size: 15px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .notif-body p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .notif-meta {
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .notif-id {
+      padding: 2px 8px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      background: rgba(0, 212, 255, 0.08);
+      color: var(--neon-cyan);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .notif-time {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .price-editor {
+      max-width: 560px;
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 212, 255, 0.1);
+      padding: 28px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.06);
+      gap: 16px;
+    }
+
+    .price-row:last-child {
+      border-bottom: none;
+    }
+
+    .price-row-label {
+      font-size: 15px;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .price-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-sym {
+      font-family: 'Orbitron', monospace;
+      font-size: 18px;
+      color: var(--neon-cyan);
+    }
+
+    .price-inp {
+      width: 90px;
+      padding: 8px 10px;
+      background: rgba(0, 212, 255, 0.04);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      color: var(--text-primary);
+      font-family: 'Orbitron', monospace;
+      font-size: 16px;
+      outline: none;
+      text-align: right;
+      transition: all 0.3s;
+    }
+
+    .price-inp:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+    }
+
+    .price-per {
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+    }
+
+    .block-form {
+      max-width: 500px;
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 212, 255, 0.1);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .slot-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .slot-mini-btn {
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 11px;
+      font-family: 'Share Tech Mono', monospace;
+      background: rgba(57, 255, 20, 0.04);
+      border: 1px solid rgba(57, 255, 20, 0.2);
+      color: var(--neon-green);
+      transition: all 0.2s;
+    }
+
+    .slot-mini-btn:hover,
+    .slot-mini-btn.sel {
+      background: rgba(255, 165, 0, 0.12);
+      border-color: orange;
+      color: orange;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 68, 68, 0.3);
+      color: #ff6464;
+      padding: 4px 10px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background: rgba(255, 68, 68, 0.1);
+    }
+
+    .action-btn.green {
+      border-color: rgba(57, 255, 20, 0.3);
+      color: var(--neon-green);
+    }
+
+    .action-btn.green:hover {
+      background: rgba(57, 255, 20, 0.08);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    .admin-time {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    @media(max-width:768px) {
+      .admin-header {
+        padding: 12px 16px;
+      }
+
+      .admin-nav {
+        padding: 0 16px;
+      }
+
+      .admin-body {
+        padding: 16px;
+      }
+
+      .login-card {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scanlines"></div>
+  <div id="particles"></div>
+
+  <!-- LOGIN -->
+  <div id="admin-login">
+    <div class="login-card">
+      <div style="font-size:52px;margin-bottom:16px;">🔐</div>
+      <div class="login-logo">ADMIN PORTAL</div>
+      <div class="login-sub">ULTIMATE GAMERS CLUB</div>
+      <div class="login-error" id="loginError">❌ Invalid credentials. Try again.</div>
+      <div class="form-group" style="text-align:left;">
+        <label class="form-label" for="adminUser">Username</label>
+        <input type="text" class="form-input" id="adminUser" placeholder="admin" autocomplete="off">
+      </div>
+      <div class="form-group" style="text-align:left;">
+        <label class="form-label" for="adminPass">Password</label>
+        <input type="password" class="form-input" id="adminPass" placeholder="••••••••"
+          onkeydown="if(event.key==='Enter')adminLogin()">
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:8px;justify-content:center;" onclick="adminLogin()">🔓
+        LOGIN</button>
+      <p style="font-size:11px;color:var(--text-dim);margin-top:16px;letter-spacing:1px;">Default: admin / gamers2024
+      </p>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="admin-panel">
+    <div class="admin-header">
+      <h1>⚡ ADMIN PANEL</h1>
+      <div style="display:flex;align-items:center;gap:20px;">
+        <span class="admin-time" id="adminTime"></span>
+        <button class="admin-logout" onclick="adminLogout()">LOGOUT</button>
+      </div>
+    </div>
+
+    <div class="admin-nav">
+      <div class="admin-tab active" onclick="switchTab('dashboard',this)">📊 Dashboard</div>
+      <div class="admin-tab" onclick="switchTab('bookings',this)">📋 Bookings</div>
+      <div class="admin-tab" onclick="switchTab('notifications',this)">🔔 Notifications <span class="notif-badge-count"
+          id="notifCount" style="display:none;"></span></div>
+      <div class="admin-tab" onclick="switchTab('pricing',this)">💰 Pricing</div>
+      <div class="admin-tab" onclick="switchTab('blocks',this)">🚫 Block Slots</div>
+    </div>
+
+    <div class="admin-body">
+
+      <!-- DASHBOARD -->
+      <div class="ap-section active" id="ap-dashboard">
+        <div class="dash-cards">
+          <div class="dash-card">
+            <div class="dash-label">Total Bookings</div>
+            <div class="dash-val" id="dc-total">—</div>
+            <div class="dash-icon">📋</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-label">Active Today</div>
+            <div class="dash-val" id="dc-active">—</div>
+            <div class="dash-icon">🟢</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-label">Revenue (Est.)</div>
+            <div class="dash-val" id="dc-revenue">—</div>
+            <div class="dash-icon">💰</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-label">Night Passes</div>
+            <div class="dash-val" id="dc-night">—</div>
+            <div class="dash-icon">🌙</div>
+          </div>
+        </div>
+        <div class="section-title-sm">RECENT BOOKINGS</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Slot</th>
+                <th>Duration</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentBody">
+              <tr>
+                <td colspan="8" class="empty-state">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BOOKINGS -->
+      <div class="ap-section" id="ap-bookings">
+        <div class="toolbar">
+          <div class="section-title-sm" style="margin:0;">ALL BOOKINGS</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <input type="date" class="form-input" style="width:180px;padding:8px 12px;" id="filterDate"
+              oninput="loadBookings()">
+            <select class="form-select" style="width:140px;padding:8px 12px;" id="filterStatus"
+              oninput="loadBookings()">
+              <option value="">All Status</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Slot</th>
+                <th>Duration</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody">
+              <tr>
+                <td colspan="10" class="empty-state">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="ap-section" id="ap-notifications">
+        <div class="toolbar">
+          <div class="section-title-sm" style="margin:0;">BOOKING NOTIFICATIONS</div>
+          <button class="btn-secondary" style="padding:8px 16px;font-size:11px;" onclick="markAllRead()">✓ Mark All
+            Read</button>
+        </div>
+        <p style="font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-bottom:20px;">⚠ Notifications are
+          stored permanently in Supabase and never auto-deleted.</p>
+        <div class="notif-list" id="notifList">
+          <div class="empty-state">Loading...</div>
+        </div>
+      </div>
+
+      <!-- PRICING -->
+      <div class="ap-section" id="ap-pricing">
+        <div class="section-title-sm">MANAGE PRICING</div>
+        <div class="price-editor">
+          <div class="price-row"><span class="price-row-label">30 Minutes Session</span>
+            <div class="price-row-right"><span class="price-sym">₹</span><input type="number" class="price-inp"
+                id="p-30" value="40"><span class="price-per">/ 30 min</span></div>
+          </div>
+          <div class="price-row"><span class="price-row-label">1 Hour Session</span>
+            <div class="price-row-right"><span class="price-sym">₹</span><input type="number" class="price-inp"
+                id="p-hr1" value="80"><span class="price-per">/ hr</span></div>
+          </div>
+          <div class="price-row"><span class="price-row-label">2 Hour Session</span>
+            <div class="price-row-right"><span class="price-sym">₹</span><input type="number" class="price-inp"
+                id="p-hr2" value="150"><span class="price-per">/ 2hr</span></div>
+          </div>
+          <div class="price-row"><span class="price-row-label">3 Hour Session</span>
+            <div class="price-row-right"><span class="price-sym">₹</span><input type="number" class="price-inp"
+                id="p-hr3" value="210"><span class="price-per">/ 3hr</span></div>
+          </div>
+          <div class="price-row"><span class="price-row-label">Night Pass (8 Hours)</span>
+            <div class="price-row-right"><span class="price-sym">₹</span><input type="number" class="price-inp"
+                id="p-night" value="499"><span class="price-per">/ night</span></div>
+          </div>
+          <button class="btn-primary" style="margin-top:24px;width:100%;justify-content:center;"
+            onclick="savePricing()">💾 SAVE PRICING</button>
+        </div>
+      </div>
+
+      <!-- BLOCK SLOTS -->
+      <div class="ap-section" id="ap-blocks">
+        <div class="section-title-sm">BLOCK TIME SLOTS</div>
+        <div class="block-form">
+          <div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input"
+              id="blockDate"></div>
+          <div class="form-group">
+            <label class="form-label">Select Slots to Block</label>
+            <div class="slot-mini-grid" id="adminSlotGrid"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Reason (Optional)</label><input type="text"
+              class="form-input" id="blockReason" placeholder="Maintenance, private event..."></div>
+          <button class="btn-primary" onclick="blockSlots()">🚫 BLOCK SELECTED SLOTS</button>
+        </div>
+        <div class="section-title-sm">CURRENTLY BLOCKED SLOTS</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Slot</th>
+                <th>Reason</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="blockedBody">
+              <tr>
+                <td colspan="4" class="empty-state">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script>
+    // ── AUTH ──
+    const CREDS = { user: 'admin', pass: 'gamers2024' };
+    let adminSelectedSlots = [];
+
+    function adminLogin() {
+      const u = document.getElementById('adminUser').value.trim();
+      const p = document.getElementById('adminPass').value;
+      if (u === CREDS.user && p === CREDS.pass) {
+        document.getElementById('admin-login').style.display = 'none';
+        document.getElementById('admin-panel').style.display = 'block';
+        createParticles();
+        initDashboard();
+        setInterval(updateTime, 1000);
+        initAdminSlotGrid();
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+        setTimeout(() => document.getElementById('loginError').style.display = 'none', 3000);
+      }
+    }
+
+    function adminLogout() {
+      document.getElementById('admin-login').style.display = 'flex';
+      document.getElementById('admin-panel').style.display = 'none';
+      document.getElementById('adminUser').value = '';
+      document.getElementById('adminPass').value = '';
+    }
+
+    function updateTime() {
+      const el = document.getElementById('adminTime');
+      if (el) el.textContent = new Date().toLocaleString('en-IN', { hour12: true });
+    }
+
+    // ── TABS ──
+    function switchTab(tab, el) {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.ap-section').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('ap-' + tab).classList.add('active');
+      if (tab === 'bookings') loadBookings();
+      if (tab === 'notifications') loadNotifications();
+      if (tab === 'pricing') loadPricing();
+      if (tab === 'blocks') loadBlocked();
+    }
+
+    // ── DASHBOARD ──
+    async function initDashboard() {
+      try {
+        const sb = getSupabase();
+        const today = new Date().toISOString().split('T')[0];
+
+        const [{ count: total }, { data: todayB }, { data: allB }] = await Promise.all([
+          sb.from('bookings').select('*', { count: 'exact', head: true }),
+          sb.from('bookings').select('*').eq('date', today).eq('status', 'active'),
+          sb.from('bookings').select('amount,duration_key,status').neq('status', 'cancelled')
+        ]);
+
+        document.getElementById('dc-total').textContent = total || 0;
+        document.getElementById('dc-active').textContent = (todayB || []).length;
+        const rev = (allB || []).reduce((s, b) => s + (b.amount || 0), 0);
+        document.getElementById('dc-revenue').textContent = '₹' + rev;
+        const night = (allB || []).filter(b => b.duration_key === 'night').length;
+        document.getElementById('dc-night').textContent = night;
+
+        // Recent
+        const { data: recent } = await sb.from('bookings').select('*').order('created_at', { ascending: false }).limit(10);
+        const tbody = document.getElementById('recentBody');
+        if (!recent || !recent.length) { tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No bookings yet</td></tr>'; return; }
+        tbody.innerHTML = recent.map(b => `<tr>
+      <td style="font-family:'Share Tech Mono',monospace;color:var(--neon-cyan);font-size:12px;">${b.booking_id}</td>
+      <td>${b.name}</td><td>${b.game_type}</td>
+      <td style="font-family:'Share Tech Mono',monospace;">${b.date}</td>
+      <td style="font-family:'Share Tech Mono',monospace;">${b.slot}</td>
+      <td>${b.duration}</td>
+      <td style="color:var(--neon-cyan);font-family:'Orbitron',monospace;">₹${b.amount}</td>
+      <td><span class="status-badge ${b.status}">${b.status}</span></td>
+    </tr>`).join('');
+
+        // Unread notifs
+        const { count: unread } = await getSupabase().from('notifications').select('*', { count: 'exact', head: true }).eq('is_read', false);
+        if (unread) {
+          const badge = document.getElementById('notifCount');
+          badge.textContent = unread; badge.style.display = 'inline';
+        }
+      } catch (e) {
+        showToast('Supabase error: ' + e.message, 'error');
+      }
+    }
+
+    // ── BOOKINGS ──
+    async function loadBookings() {
+      const date = document.getElementById('filterDate').value;
+      const status = document.getElementById('filterStatus').value;
+      const tbody = document.getElementById('bookingsBody');
+      tbody.innerHTML = '<tr><td colspan="10" class="empty-state">Loading...</td></tr>';
+      try {
+        let q = getSupabase().from('bookings').select('*').order('created_at', { ascending: false });
+        if (date) q = q.eq('date', date);
+        if (status) q = q.eq('status', status);
+        const { data } = await q;
+        if (!data || !data.length) { tbody.innerHTML = '<tr><td colspan="10" class="empty-state">No bookings found</td></tr>'; return; }
+        tbody.innerHTML = data.map(b => `<tr>
+      <td style="font-family:'Share Tech Mono',monospace;color:var(--neon-cyan);font-size:11px;">${b.booking_id}</td>
+      <td>${b.name}</td>
+      <td><a href="tel:${b.phone}" style="color:var(--neon-cyan);">${b.phone}</a></td>
+      <td>${b.game_type}</td>
+      <td style="font-family:'Share Tech Mono',monospace;">${b.date}</td>
+      <td style="font-family:'Share Tech Mono',monospace;">${b.slot}</td>
+      <td>${b.duration}</td>
+      <td style="font-family:'Orbitron',monospace;color:var(--neon-cyan);">₹${b.amount}</td>
+      <td><span class="status-badge ${b.status}">${b.status}</span></td>
+      <td>
+        ${b.status === 'active' ? `<button class="action-btn" onclick="cancelBooking('${b.id}')">Cancel</button>` : '—'}
+        ${b.status === 'active' ? `<button class="action-btn green" style="margin-left:4px;" onclick="completeBooking('${b.id}')">Done</button>` : ''}
+      </td>
+    </tr>`).join('');
+      } catch (e) { tbody.innerHTML = '<tr><td colspan="10" class="empty-state">Error: ' + e.message + '</td></tr>'; }
+    }
+
+    async function cancelBooking(id) {
+      if (!confirm('Cancel this booking?')) return;
+      await getSupabase().from('bookings').update({ status: 'cancelled' }).eq('id', id);
+      loadBookings(); initDashboard(); showToast('Booking cancelled', 'error');
+    }
+    async function completeBooking(id) {
+      await getSupabase().from('bookings').update({ status: 'completed' }).eq('id', id);
+      loadBookings(); initDashboard(); showToast('Marked as completed', 'success');
+    }
+
+    // ── NOTIFICATIONS ──
+    async function loadNotifications() {
+      const list = document.getElementById('notifList');
+      list.innerHTML = '<div class="empty-state">Loading...</div>';
+      try {
+        const { data } = await getSupabase().from('notifications').select('*').order('created_at', { ascending: false });
+        if (!data || !data.length) { list.innerHTML = '<div class="empty-state">NO NOTIFICATIONS YET</div>'; return; }
+        list.innerHTML = data.map(n => `
+      <div class="notif-card ${n.is_read ? '' : 'unread'}">
+        <div style="font-size:24px;">🔔</div>
+        <div class="notif-body">
+          <h4>${n.title}</h4>
+          <p>${n.body}</p>
+          <p style="color:var(--text-dim);font-size:12px;margin-top:4px;">📞 ${n.phone}</p>
+        </div>
+        <div class="notif-meta">
+          <span class="notif-id">${n.booking_id}</span>
+          <span class="notif-time">${new Date(n.created_at).toLocaleString('en-IN', { hour12: true })}</span>
+        </div>
+      </div>
+    `).join('');
+        // Mark all read
+        await getSupabase().from('notifications').update({ is_read: true }).eq('is_read', false);
+        document.getElementById('notifCount').style.display = 'none';
+      } catch (e) { list.innerHTML = '<div class="empty-state">Error: ' + e.message + '</div>'; }
+    }
+
+    async function markAllRead() {
+      await getSupabase().from('notifications').update({ is_read: true }).eq('is_read', false);
+      loadNotifications();
+      document.getElementById('notifCount').style.display = 'none';
+    }
+
+    // ── PRICING ──
+    async function loadPricing() {
+      try {
+        const p = await getPricing();
+        document.getElementById('p-30').value = p.min30 || 40;
+        document.getElementById('p-hr1').value = p.hr1 || 80;
+        document.getElementById('p-hr2').value = p.hr2 || 150;
+        document.getElementById('p-hr3').value = p.hr3 || 210;
+        document.getElementById('p-night').value = p.night || 499;
+      } catch (e) { showToast('Could not load pricing', 'error'); }
+    }
+
+    async function savePricing() {
+      const payload = {
+        min30: +document.getElementById('p-30').value,
+        hr1: +document.getElementById('p-hr1').value,
+        hr2: +document.getElementById('p-hr2').value,
+        hr3: +document.getElementById('p-hr3').value,
+        night: +document.getElementById('p-night').value,
+        updated_at: new Date().toISOString()
+      };
+      try {
+        // Upsert — pricing table has a single row with id=1
+        await getSupabase().from('pricing').upsert({ id: 1, ...payload });
+        _cachedPricing = null; // clear cache
+        showToast('Pricing updated successfully!', 'success');
+      } catch (e) { showToast('Save failed: ' + e.message, 'error'); }
+    }
+
+    // ── BLOCK SLOTS ──
+    const SLOTS = ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30'];
+
+    function initAdminSlotGrid() {
+      const grid = document.getElementById('adminSlotGrid');
+      if (!grid) return;
+      SLOTS.forEach(h => {
+        const btn = document.createElement('div');
+        btn.className = 'slot-mini-btn';
+        btn.textContent = h;
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('sel');
+          if (btn.classList.contains('sel')) adminSelectedSlots.push(h);
+          else adminSelectedSlots = adminSelectedSlots.filter(s => s !== h);
+        });
+        grid.appendChild(btn);
+      });
+      // Default date
+      document.getElementById('blockDate').value = new Date().toISOString().split('T')[0];
+    }
+
+    async function blockSlots() {
+      const date = document.getElementById('blockDate').value;
+      const reason = document.getElementById('blockReason').value || 'Blocked by admin';
+      if (!date || !adminSelectedSlots.length) return showToast('Select date and at least one slot', 'error');
+      try {
+        const rows = adminSelectedSlots.map(slot => ({ date, slot, reason }));
+        await getSupabase().from('blocked_slots').insert(rows);
+        adminSelectedSlots = [];
+        document.querySelectorAll('.slot-mini-btn.sel').forEach(b => b.classList.remove('sel'));
+        document.getElementById('blockReason').value = '';
+        loadBlocked();
+        showToast(rows.length + ' slot(s) blocked!', 'success');
+      } catch (e) { showToast('Error: ' + e.message, 'error'); }
+    }
+
+    async function loadBlocked() {
+      const tbody = document.getElementById('blockedBody');
+      tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Loading...</td></tr>';
+      try {
+        const { data } = await getSupabase().from('blocked_slots').select('*').order('date');
+        if (!data || !data.length) { tbody.innerHTML = '<tr><td colspan="4" class="empty-state">No blocked slots</td></tr>'; return; }
+        tbody.innerHTML = data.map(b => `<tr>
+      <td style="font-family:'Share Tech Mono',monospace;">${b.date}</td>
+      <td style="color:var(--neon-cyan);font-family:'Share Tech Mono',monospace;">${b.slot}</td>
+      <td style="color:var(--text-dim);">${b.reason}</td>
+      <td><button class="action-btn green" onclick="unblockSlot(${b.id})">Unblock</button></td>
+    </tr>`).join('');
+      } catch (e) { tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Error: ' + e.message + '</td></tr>'; }
+    }
+
+    async function unblockSlot(id) {
+      await getSupabase().from('blocked_slots').delete().eq('id', id);
+      loadBlocked(); showToast('Slot unblocked', 'success');
+    }
+
+    window.addEventListener('load', () => { createParticles(); });
+  </script>
+</body>
+
+</html>

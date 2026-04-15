@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaming Gallery | The Ultimate Gamers Club Vadodara | See Our Gaming Setup</title>
+  <meta name="description"
+    content="Explore The Ultimate Gamers Club gaming gallery. PS5 setups, VR arena, PC gaming rigs, night gaming lounge — Vadodara's best gaming experience.">
+  <meta name="keywords"
+    content="gaming cafe gallery vadodara, gaming setup vadodara, ps5 setup photo, vr gaming arena vadodara, gaming lounge interior vadodara">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ultimategamersclub.in/gallery.html">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16/10;
+      border: 1px solid rgba(0, 212, 255, 0.1);
+      transition: border-color 0.3s;
+    }
+
+    .gallery-item:hover {
+      border-color: rgba(0, 212, 255, 0.4);
+    }
+
+    .gallery-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .gallery-item:hover .gallery-inner {
+      transform: scale(1.05);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent, rgba(0, 20, 40, 0.8));
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-label {
+      font-size: 13px;
+      color: var(--neon-cyan);
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+
+    .gallery-zoom {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--neon-cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neon-cyan);
+      font-size: 20px;
+      opacity: 0;
+      transition: all 0.3s;
+      backdrop-filter: blur(4px);
+    }
+
+    .gallery-item:hover .gallery-zoom {
+      opacity: 1;
+    }
+
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(0, 0, 0, 0.95);
+      align-items: center;
+      justify-content: center;
+    }
+
+    #lightbox.open {
+      display: flex;
+    }
+
+    #lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      font-size: 36px;
+      color: var(--neon-cyan);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      transition: all 0.3s;
+    }
+
+    #lightbox-close:hover {
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    #lightbox-label {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Orbitron', monospace;
+      font-size: 14px;
+      color: var(--neon-cyan);
+      letter-spacing: 3px;
+    }
+
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 85vh;
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scanlines"></div>
+  <div id="particles"></div>
+  <nav id="navbar">
+    <a class="nav-logo" href="index.html">⚡ <span>ULTIMATE</span> GAMERS CLUB</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Book Slot</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+    <a class="nav-cta" href="booking.html">⚡ BOOK NOW</a>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+  </nav>
+  <main class="page-wrapper">
+    <div class="section-header" style="padding:60px 40px 40px;">
+      <div class="section-tag">Visual Tour</div>
+      <h1 class="section-title">GAMING <span>GALLERY</span></h1>
+      <p style="color:var(--text-secondary);margin-top:12px;">Step inside Vadodara's ultimate gaming arena</p>
+    </div>
+    <div style="padding:0 40px 80px;">
+      <div class="gallery-grid reveal" id="galleryGrid"></div>
+    </div>
+  </main>
+  <div id="lightbox">
+    <div id="lightbox-close" onclick="closeLightbox()">✕</div>
+    <div class="lightbox-content" id="lightboxContent"></div>
+    <div id="lightbox-label"></div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="max-width:1200px;margin:0 auto;padding:24px 40px;">
+      <p>© 2026 The Ultimate Gamers Club | Manjalpur, Vadodara</p>
+      <p style="color:var(--neon-cyan);">⚡ Level Up Your Gaming Experience</p>
+    </div>
+  </footer>
+  <a class="whatsapp-btn" href="https://wa.me/918866269123?text=Hi!%20I%20want%20to%20book%20a%20gaming%20slot."
+    target="_blank" aria-label="WhatsApp">💬</a>
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script>
+    const GALLERY = [
+      { label: 'Gaming Arena', icon: '🖥️', color: '#00d4ff' }, { label: 'PS5 Zone', icon: '🎮', color: '#7b2fff' },
+      { label: 'VR Experience', icon: '🥽', color: '#00fff7' }, { label: 'Racing Sim', icon: '🏎️', color: '#39ff14' },
+      { label: 'Night Gaming', icon: '🌙', color: '#ff00aa' }, { label: 'Console Corner', icon: '🕹️', color: '#00d4ff' },
+      { label: 'Trophy Wall', icon: '🏆', color: '#ffd700' }, { label: 'Chill Zone', icon: '☕', color: '#00fff7' },
+      { label: 'Stream Station', icon: '📹', color: '#ff4444' }, { label: 'VIP Lounge', icon: '👑', color: '#ffd700' },
+      { label: 'Fight Zone', icon: '⚔️', color: '#ff6600' }, { label: 'Retro Zone', icon: '👾', color: '#00d4ff' },
+    ];
+    window.addEventListener('load', () => {
+      createParticles(); initNavScroll(); initScrollReveal();
+      const grid = document.getElementById('galleryGrid');
+      GALLERY.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item reveal';
+        div.innerHTML = `
+      <div class="gallery-inner" style="background:linear-gradient(135deg,rgba(5,13,20,0.95),rgba(8,20,35,0.98));">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,${item.color}18,transparent 70%);"></div>
+        <div style="position:absolute;inset:0;background-image:linear-gradient(${item.color}06 1px,transparent 1px),linear-gradient(90deg,${item.color}06 1px,transparent 1px);background-size:20px 20px;"></div>
+        <div style="font-size:52px;position:relative;filter:drop-shadow(0 0 20px ${item.color})">${item.icon}</div>
+        <div style="font-family:'Orbitron',monospace;font-size:12px;color:${item.color};letter-spacing:2px;position:relative;">${item.label}</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,${item.color},transparent);"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-label">${item.label}</span></div>
+      <div class="gallery-zoom">⤢</div>
+    `;
+        div.addEventListener('click', () => openLightbox(item));
+        grid.appendChild(div);
+      });
+    });
+    function openLightbox(item) {
+      document.getElementById('lightboxContent').innerHTML = `<div style="width:600px;max-width:90vw;height:400px;max-height:70vh;background:linear-gradient(135deg,rgba(5,13,20,0.98),rgba(8,20,35,0.98));display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;border:1px solid ${item.color}40;"><div style="font-size:100px;filter:drop-shadow(0 0 30px ${item.color})">${item.icon}</div><div style="font-family:'Orbitron',monospace;font-size:18px;color:${item.color};letter-spacing:4px;">${item.label}</div></div>`;
+      document.getElementById('lightbox-label').textContent = item.label;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+
+</html>
